@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Santa Izabel Alimentos</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI, Arial;
+background:#0c1c26; /* cor de parede industrial */
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+}
+
+/* ANIMAÇÃO DE ABERTURA */
+
+.tela{
+opacity:0;
+transform:scale(0.95);
+animation:entrada 2s forwards;
+}
+
+@keyframes entrada{
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* PAREDE DE FUNDO COLORIDA */
+.background{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#1f2a38,#25384b);
+z-index:-1;
+}
+
+/* PAINEL */
+
+.card{
+background:rgba(0,0,0,0.65);
+padding:50px;
+width:380px;
+border-radius:10px;
+box-shadow:0 20px 50px rgba(0,0,0,0.7);
+text-align:center;
+backdrop-filter:blur(8px);
+}
+
+h1{
+margin:0;
+font-size:26px;
+letter-spacing:1px;
+}
+
+h2{
+font-size:16px;
+color:#ffd34d;
+margin-bottom:35px;
+}
+
+/* CAMPOS */
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #444;
+background:#111;
+color:white;
+transition:0.3s;
+}
+
+/* EFEITO ACENDER */
+
+input:focus{
+outline:none;
+border:1px solid #ffd34d;
+box-shadow:0 0 10px #ffd34d;
+background:#181818;
+}
+
+/* BOTÃO */
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:6px;
+background:#ffd34d;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ffc400;
+box-shadow:0 0 10px #ffd34d;
+}
+
+.msg{
+margin-top:15px;
+font-size:14px;
+}
+
+.footer{
+margin-top:25px;
+font-size:12px;
+opacity:0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div> <!-- parede colorida de fundo -->
+
+<div class="tela">
+
+<div class="card">
+
+<h1>SANTA IZABEL ALIMENTOS - LTDA</h1>
+<h2>FÁBRICA DE RAÇÃO</h2>
+
+<input type="text" id="login" placeholder="Login">
+
+<input type="password" id="senha" placeholder="Senha">
+
+<button onclick="entrar()">ACESSAR SISTEMA</button>
+
+<div class="msg" id="msg"></div>
+
+<div class="footer">
+Sistema de Monitoramento Industrial
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function entrar(){
+
+let login = document.getElementById("login").value;
+let senha = document.getElementById("senha").value;
+
+if(login === "MONITORAMENTO" && senha === "MONI2026"){
+
+document.getElementById("msg").innerHTML="✔ Acesso autorizado";
+document.getElementById("msg").style.color="#00ff9c";
+
+}else{
+
+document.getElementById("msg").innerHTML="✖ Login ou senha incorretos";
+document.getElementById("msg").style.color="#ff4d4d";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
